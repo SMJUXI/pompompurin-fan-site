@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>關於布丁狗 - 介紹</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 全域設定與字體 --- */
+        :root {
+            --primary-yellow: #FBC02D;   /* 主色調：更深的布丁黃 */
+            --light-yellow: #FFE082;     /* 卡片邊框/底色 */
+            --bg-cream: #FFFBE9;         /* 奶油白背景 */
+            --text-brown: #5D4037;       /* 深咖啡文字 */
+            --soft-shadow: rgba(0,0,0,0.08); /* 柔和陰影 */
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', "Microsoft JhengHei", sans-serif; 
+            background-color: var(--bg-cream);
+            color: var(--text-brown);
+            margin: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            flex-grow: 1; /* 讓內容區塊佔滿剩餘空間，推擠頁尾 */
+        }
+        
+        .bg-light {
+            background-color: #FFFDEE; 
+        }
+        
+        /* --- 導覽列 --- */
+        header {
+            background-color: var(--light-yellow); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 6px var(--soft-shadow);
+        }
+        
+        header .logo {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-brown);
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-brown);
+            margin: 0 12px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #FF9800; 
+        }
+        
+        .auth-btns a {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .btn-login {
+            background-color: var(--primary-yellow);
+            color: var(--text-brown);
+        }
+        .btn-login:hover {
+            background-color: #FFB300;
+        }
+        
+        /* --- 標題 --- */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            font-weight: 900;
+            position: relative;
+            color: var(--text-brown);
+        }
+        
+        /* --- 卡片排版 (左右佈局) --- */
+        .info-card {
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px var(--soft-shadow);
+        }
+        
+        .card-left, .card-right {
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .card-left img, .card-right img {
+            width: 100%;
+            border-radius: 15px;
+        }
+        
+        .yellow-bg {
+            background-color: var(--light-yellow); 
+            padding: 20px;
+        }
+        
+        /* 為了方便，我們將所有頁面未來需要的 CSS 都保留在每個 HTML 檔案中 */
+        /* 以確保風格一致，這裡省略大量重複的 CSS 程式碼... */
+        
+        /* --- 頁尾 --- */
+        footer {
+            background-color: var(--text-brown);
+            color: #FFECB3;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        /* 以下是其他頁面會用到的 CSS，全部保留以維持一致性 */
+        .story-card {
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px var(--soft-shadow);
+            overflow: hidden;
+        }
+        
+        .story-content {
+            flex: 1.5;
+            padding: 40px;
+        }
+        
+        .story-image {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .story-image img {
+            width: 100%;
+            border-radius: 15px;
+        }
+        
+        .friend-card {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px var(--soft-shadow);
+            border: 1px solid #FFE5CC; 
+        }
+        
+        .friend-image {
+            width: 120px;
+            height: 120px;
+            padding: 5px;
+            border-radius: 50%;
+            background-color: var(--light-yellow); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .friend-image img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+        
+        .friend-info {
+            flex: 1;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px;
+        }
+        
+        .gallery-grid img {
+            width: 100%;
+            border-radius: 15px;
+            background-color: white; 
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr 2fr; 
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .form-card, .comments-card {
+            background: white;
+            border: 3px solid var(--light-yellow);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #FFECB3;
+            background-color: #FFFDEE;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-yellow);
+            color: var(--text-brown);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 4px var(--soft-shadow);
+        }
+        .submit-btn.full-width {
+            width: 100%;
+            padding: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">可愛的布丁狗</div>
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="about.html">關於布丁狗</a>
+            <a href="story.html">布丁狗故事</a>
+            <a href="friends.html">布丁狗的朋友們</a>
+            <a href="gallery.html">布丁狗周邊</a>
+            <a href="contact.html">聯絡我們</a>
+        </nav>
+        <div class="auth-btns">
+            <a href="login.html" class="btn-login">登錄</a>
+            <a href="#" class="btn-register">註冊</a>
+        </div>
+    </header>
+
+    <section id="about" class="container">
+        <h2 class="section-title">認識布丁狗</h2>
+        
+        <div class="info-card">
+            <div class="card-left yellow-bg">
+                <img src="images/about-1intro.jpg" alt="布丁狗介紹圖">
+            </div>
+            <div class="card-right">
+                <h3>可愛的布丁狗</h3>
+                <p>布丁狗 (Pompompurin) 是日本三麗鷗公司於1996年創造的卡通角色，是一隻金黃色的黃金獵犬，最顯著的特徵是它總是戴著一頂棕色的貝雷帽。</p>
+                <p>布丁狗的性格溫和、悠閒、友善，最喜歡的事情是睡覺、吃媽媽做的布丁，以及和朋友們一起玩耍。它的生日是4月16日。</p>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-left">
+                <h3>角色特點</h3>
+                <ul class="info-list">
+                    <li>品種： 黃金獵犬</li>
+                    <li>生日： 4月16日</li>
+                    <li>性格： 溫和、慵懶、友善</li>
+                    <li>愛好： 睡覺、吃布丁、做體操</li>
+                </ul>
+            </div>
+            <div class="card-right yellow-bg">
+                 <img src="images/about-features.jpg" alt="角色特點圖">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>布丁狗可愛世界 | © 三麗鷗(Sanrio) 版權所有 Fan Site Demo</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>布丁狗周邊商品 Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 核心樣式 (保持與其他頁面一致) --- */
+        :root {
+            --primary-yellow: #FBC02D;   
+            --light-yellow: #FFE082;     
+            --bg-cream: #FFFBE9;         
+            --text-brown: #5D4037;       
+            --soft-shadow: rgba(0,0,0,0.08); 
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: var(--bg-cream);
+            color: var(--text-brown);
+            margin: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px; /* 增加容器寬度以容納三欄 */
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex-grow: 1;
+        }
+
+        /* --- 導覽列 --- */
+        header {
+            background-color: var(--light-yellow); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 6px var(--soft-shadow);
+        }
+        
+        header .logo { font-size: 24px; font-weight: 900; color: var(--text-brown); }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-brown);
+            margin: 0 12px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #FF9800; }
+        
+        .auth-btns a {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .btn-login { background-color: var(--primary-yellow); color: var(--text-brown); }
+
+        /* --- 頁面標題 --- */
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--text-brown);
+            font-weight: 900;
+            border-bottom: 4px solid var(--primary-yellow);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        /* --- 圖片庫網格佈局 (Gallery Grid) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 嚴格三欄佈局 */
+            gap: 30px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            display: flex; /* 讓內容高度一致 */
+            flex-direction: column;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .gallery-item-image {
+            width: 100%;
+            height: 250px; /* 固定圖片高度 */
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .gallery-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 確保圖片填充容器並保持比例 */
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover .gallery-item-image img {
+            transform: scale(1.05); /* 懸停時圖片放大 */
+        }
+
+        .gallery-item-info {
+            padding: 15px;
+            text-align: center;
+            flex-grow: 1; /* 確保 info 區塊延伸以保持高度一致 */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .gallery-item-info h3 {
+            margin: 0 0 5px 0;
+            color: #FF8F00;
+            font-size: 20px;
+        }
+        
+        .gallery-item-info .price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-brown);
+            margin-bottom: 10px;
+        }
+
+        /* --- 下拉式細節樣式 --- */
+        .item-details { 
+            margin-top: auto; /* 推到底部 */
+            padding-top: 10px;
+            text-align: left;
+        }
+        
+        .item-details summary {
+            font-weight: bold;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            color: var(--text-brown);
+            font-size: 14px;
+            padding: 5px 0;
+            border-top: 1px dashed #FFCC80; /* 分隔線 */
+        }
+        
+        /* 自定義展開箭頭 */
+        .item-details summary::before {
+            content: '▶'; 
+            margin-right: 8px;
+            transition: transform 0.2s;
+            color: #FF9800; 
+        }
+
+        .item-details[open] summary::before {
+            content: '▼'; 
+        }
+        
+        .item-details-content {
+            padding: 10px 0;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .item-details-content p {
+            margin: 0 0 5px 0;
+        }
+
+        /* 補充圖片網格 */
+        .supplementary-images {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+            justify-content: space-between;
+        }
+
+        .supplementary-images img {
+            width: calc(33.33% - 5px); /* 三張圖平均分配寬度 */
+            height: 70px; /* 固定高度 */
+            border-radius: 4px;
+            object-fit: cover;
+            border: 1px solid var(--light-yellow);
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: var(--text-brown);
+            color: #FFECB3;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">可愛的布丁狗</div>
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="about.html">關於布丁狗</a>
+            <a href="story.html">布丁狗故事</a>
+            <a href="friends.html">布丁狗的朋友們</a>
+            <a href="gallery.html">布丁狗周邊</a>
+            <a href="contact.html">聯絡我們</a>
+        </nav>
+        <div class="auth-btns">
+            <a href="login.html" class="btn-login">登錄</a>
+            <a href="#" class="btn-register">註冊</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div style="text-align: center;">
+            <h1 class="page-title">布丁狗周邊精選 GALLERY </h1>
+        </div>
+        
+        <div class="gallery-grid">
+            
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-01.jpg" alt="布丁狗項鍊">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>布丁狗項鍊</h3>
+                    <p class="price">NT$350</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p><strong>尺寸：</strong>墜飾約2*0.3*3cm、項鍊鍊長約47cm</p>
+                            <p>放在雪花球包裝內的項鍊 配戴展示都可愛</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-01a.jpg" alt="項鍊細節1">
+                                <img src="images/goods-01b.jpg" alt="項鍊細節2">
+                                <img src="images/goods-01c.jpg" alt="項鍊細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-02.jpg" alt="布丁狗保暖圍巾">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>布丁狗保暖圍巾</h3>
+                    <p class="price">NT$1,150</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p><strong>尺寸：</strong>35*220cm</p>
+                            <p>溫暖柔軟的短絨圍巾，今年冬天必備</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-02a.jpg" alt="圍巾細節1">
+                                <img src="images/goods-02b.jpg" alt="圍巾細節2">
+                                <img src="images/goods-02c.jpg" alt="圍巾細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-03.jpg" alt="布丁狗有聲可動玩偶">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>布丁狗有聲可動玩偶</h3>
+                    <p class="price">NT$1,250</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p><strong>尺寸：</strong>14*7*15cm</p>
+                            <p>錄音後會一邊重複話語一邊走動的玩偶</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-03a.jpg" alt="玩偶細節1">
+                                <img src="images/goods-03b.jpg" alt="玩偶細節2">
+                                <img src="images/goods-03c.jpg" alt="玩偶細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-04.jpg" alt="小物收納盒">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>小物收納盒 (百變換裝)</h3>
+                    <p class="price">NT$980</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p><strong>描述：</strong>可收納本系列布丁狗造型上衣、造型褲之收納盒</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-04a.jpg" alt="收納盒細節1">
+                                <img src="images/goods-04b.jpg" alt="收納盒細節2">
+                                <img src="images/goods-04c.jpg" alt="收納盒細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-05.jpg" alt="馬克杯附蓋">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>馬克杯附蓋 (夜晚系列)</h3>
+                    <p class="price">NT$730</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p><strong>材質：</strong>陶瓷</p>
+                            <p>杯緣有立體布丁狗設計，享受夜晚的寧靜時光。</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-05a.jpg" alt="馬克杯細節1">
+                                <img src="images/goods-05b.jpg" alt="馬克杯細節2">
+                                <img src="images/goods-05c.jpg" alt="馬克杯細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-06.jpg" alt="吐司型盤">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>吐司型盤 (夜晚系列)</h3>
+                    <p class="price">NT$570</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p><strong>尺寸：</strong>16.5×15.5x2cm</p>
+                            <p><strong>材質：</strong>陶瓷</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-06a.jpg" alt="盤子細節1">
+                                <img src="images/goods-06b.jpg" alt="盤子細節2">
+                                <img src="images/goods-06c.jpg" alt="盤子細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-07.jpg" alt="絨毛娃娃">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>絨毛娃娃組 (夜晚系列)</h3>
+                    <p class="price">NT$1,590</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p>一組內含布丁狗、布丁狗裝、瑪芬</p>
+                            <p>是夜晚系列中不可或缺的絨毛好夥伴！</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-07a.jpg" alt="娃娃細節1">
+                                <img src="images/goods-07b.jpg" alt="娃娃細節2">
+                                <img src="images/goods-07c.jpg" alt="娃娃細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-08.jpg" alt="收納箱">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>收納箱 (百變換裝)</h3>
+                    <p class="price">NT$1,080</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p><strong>尺寸：</strong>23x26x20cm</p>
+                            <p>表面為絨毛布料的收納箱，可愛實用兼具。</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-08a.jpg" alt="收納箱細節1">
+                                <img src="images/goods-08b.jpg" alt="收納箱細節2">
+                                <img src="images/goods-08c.jpg" alt="收納箱細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="gallery-item-image">
+                    <img src="images/goods-09.jpg" alt="PU皮革化妝包">
+                </div>
+                <div class="gallery-item-info">
+                    <h3>PU皮革化妝包</h3>
+                    <p class="price">NT$650</p>
+                    
+                    <details class="item-details">
+                        <summary>查看尺寸與細節</summary>
+                        <div class="item-details-content">
+                            <p><strong>尺寸：</strong>16*5*10.5cm</p>
+                            <p>PU皮革的可愛化妝包，耐用好攜帶。</p>
+                            <div class="supplementary-images">
+                                <img src="images/goods-09a.jpg" alt="化妝包細節1">
+                                <img src="images/goods-09b.jpg" alt="化妝包細節2">
+                                <img src="images/goods-09c.jpg" alt="化妝包細節3">
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+        </div>
+        
+    </div>
+
+    <footer>
+        <p>布丁狗可愛世界 | © Sanrio Fan Site Demo</p>
+    </footer>
+
+</body>
+</html>

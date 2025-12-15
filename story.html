@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>布丁狗的故事 - 成長日記</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 核心樣式 (保持與首頁一致) --- */
+        :root {
+            --primary-yellow: #FBC02D;   
+            --light-yellow: #FFE082;     
+            --bg-cream: #FFFBE9;         
+            --text-brown: #5D4037;       
+            --soft-shadow: rgba(0,0,0,0.08); 
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: var(--bg-cream);
+            color: var(--text-brown);
+            margin: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            flex-grow: 1;
+        }
+        
+        /* --- 導覽列 --- */
+        header {
+            background-color: var(--light-yellow); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 6px var(--soft-shadow);
+        }
+        
+        header .logo { font-size: 24px; font-weight: 900; color: var(--text-brown); }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-brown);
+            margin: 0 12px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #FF9800; }
+        
+        .auth-btns a {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .btn-login { background-color: var(--primary-yellow); color: var(--text-brown); }
+
+        /* --- 頁面標題 --- */
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            font-weight: 900;
+            color: var(--text-brown);
+        }
+
+        /* --- 故事卡片樣式 (新設計) --- */
+        .story-section {
+            display: flex;
+            flex-direction: column;
+            gap: 60px; /* 卡片之間的距離 */
+        }
+
+        .story-card {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--soft-shadow);
+            border: 2px solid #FFF3E0;
+        }
+
+        /* 讓偶數張卡片反轉 (圖片在右，文字在左) */
+        .story-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .story-img-box {
+            flex: 1;
+            padding: 20px;
+            background-color: var(--light-yellow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .story-img-box img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .story-img-box img:hover {
+            transform: scale(1.05); /* 滑鼠碰到圖片會稍微放大 */
+        }
+
+        .story-text-box {
+            flex: 1.2;
+            padding: 40px;
+        }
+
+        .story-text-box h3 {
+            font-size: 24px;
+            color: #FF8F00;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #FFCC80;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .story-text-box p {
+            font-size: 16px;
+            color: #6D4C41;
+            margin-bottom: 15px;
+        }
+
+        /* --- 頁尾 --- */
+        footer {
+            background-color: var(--text-brown);
+            color: #FFECB3;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">可愛的布丁狗</div>
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="about.html">關於布丁狗</a>
+            <a href="story.html">布丁狗故事</a>
+            <a href="friends.html">布丁狗的朋友們</a>
+            <a href="gallery.html">布丁狗周邊</a>
+            <a href="contact.html">聯絡我們</a>
+        </nav>
+        <div class="auth-btns">
+            <a href="login.html" class="btn-login">登錄</a>
+            <a href="#" class="btn-register">註冊</a>
+        </div>
+    </header>
+
+    <section class="container">
+        <h2 class="section-title">✨ 布丁狗的成長故事 ✨</h2>
+        
+        <div class="story-section">
+
+            <div class="story-card">
+                <div class="story-img-box">
+                    <img src="images/story-1.jpg" alt="布丁狗誕生">
+                </div>
+                <div class="story-text-box">
+                    <h3>1. 傳說的開始 (1996)</h3>
+                    <p>在1996年的一個陽光普照的春天，三麗鷗舉辦了一場「新角色設計大賽」。設計師因為看到一隻戴著貝雷帽的可愛小狗，靈機一動畫出了這個圓滾滾的角色。</p>
+                    <p>沒想到，這個看起來像布丁一樣軟綿綿的小狗，一出場就獲得了大家的喜愛，布丁狗就此誕生了！</p>
+                </div>
+            </div>
+
+            <div class="story-card reverse">
+                <div class="story-img-box">
+                    <img src="images/story-2.jpg" alt="帽子與布丁">
+                </div>
+                <div class="story-text-box">
+                    <h3>2. 為什麼叫布丁狗？</h3>
+                    <p>其實他原本是一隻黃金獵犬喔！但是因為他那身金黃色的毛色，加上頭上那頂深咖啡色的貝雷帽，看起來實在太像好吃的焦糖布丁了。</p>
+                    <p>所以大家就親切地叫他「布丁狗 (Pompompurin)」。聽說他自己也很喜歡這個名字呢！</p>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-img-box">
+                    <img src="images/story-3.jpg" alt="藏東西">
+                </div>
+                <div class="story-text-box">
+                    <h3>3. 貝雷帽的秘密</h3>
+                    <p>你知道嗎？布丁狗頭上的貝雷帽不只是裝飾品喔！</p>
+                    <p>他其實有個可愛的小習慣，就是會把所有喜歡的小東西，像是餅乾、糖果，甚至是朋友送的小禮物，通通藏在帽子裡。所以如果布丁狗弄丟帽子，他會超級緊張的！</p>
+                </div>
+            </div>
+
+            <div class="story-card reverse">
+                <div class="story-img-box">
+                    <img src="images/story-4.jpg" alt="夢想">
+                </div>
+                <div class="story-text-box">
+                    <h3>4. 小小的夢想</h3>
+                    <p>布丁狗雖然現在看起來懶洋洋的，但他其實有個遠大的夢想：「長得更巨大！」</p>
+                    <p>他希望能長得像房子一樣大，這樣就能讓所有好朋友（馬芬、司康、貝果等）都住在他軟綿綿的背上，大家永遠在一起開派對！</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>布丁狗可愛世界 | © Sanrio Fan Site Demo</p>
+    </footer>
+
+</body>
+</html>

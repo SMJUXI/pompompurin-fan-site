@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聯絡我們 Contact Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 核心樣式 (保持與其他頁面一致) --- */
+        :root {
+            --primary-yellow: #FBC02D;   
+            --light-yellow: #FFE082;     
+            --bg-cream: #FFFBE9;         
+            --text-brown: #5D4037;       
+            --soft-shadow: rgba(0,0,0,0.08); 
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: var(--bg-cream);
+            color: var(--text-brown);
+            margin: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex-grow: 1;
+        }
+
+        /* --- 導覽列 --- */
+        header {
+            background-color: var(--light-yellow); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 6px var(--soft-shadow);
+        }
+        
+        header .logo { font-size: 24px; font-weight: 900; color: var(--text-brown); }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-brown);
+            margin: 0 12px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #FF9800; }
+        
+        .auth-btns a {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .btn-login { background-color: var(--primary-yellow); color: var(--text-brown); }
+
+        /* --- 頂部大圖樣式 (已調整為限制寬度) --- */
+        .banner-image {
+            width: 100%;
+            max-width: 1000px; /* 限制最大寬度為容器寬度 */
+            height: 300px; /* 調整高度，與新寬度搭配 */
+            margin: 0 auto 40px auto; /* 置中並增加底部間距 */
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 15px; /* 增加圓角 */
+        }
+        .banner-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center; 
+        }
+
+        /* --- 頁面標題 --- */
+        .page-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--text-brown);
+            font-weight: 900;
+            border-bottom: 4px solid var(--primary-yellow);
+            display: inline-block;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+
+        /* --- 聯絡區塊佈局 (上下堆疊) --- */
+        .contact-layout {
+            display: flex;
+            flex-direction: column; 
+            gap: 40px;
+        }
+        
+        .contact-info {
+            padding: 30px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px var(--soft-shadow);
+        }
+
+        /* --- 表單區塊樣式 --- */
+        .contact-form-area {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px var(--soft-shadow);
+            position: relative; 
+            padding-bottom: 30px; 
+        }
+
+        /* --- 聯絡資訊樣式 (三欄 + 圖片 Icon) --- */
+        .info-block {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 20px;
+            text-align: center;
+        }
+
+        .info-item {
+            padding: 15px;
+            background-color: var(--bg-cream);
+            border-radius: 10px;
+        }
+        
+        .info-item h3 {
+            color: #FF8F00;
+            margin-top: 5px;
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
+            border-radius: 8px; 
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- 浮動標題樣式 (有陰影) --- */
+        .form-title-wrapper {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%); 
+            z-index: 20;
+            background-color: var(--primary-yellow);
+            padding: 10px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); 
+            border: 3px solid white;
+        }
+
+        .contact-form-area h3 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--text-brown);
+            white-space: nowrap;
+        }
+
+        /* --- 輪播圖樣式 (Absolute Positioning) --- */
+        .form-carousel-container {
+            position: relative; 
+            height: 200px; 
+            width: 100%;
+            overflow: hidden;
+            border-radius: 15px 15px 0 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .form-carousel-slides {
+            height: 100%;
+        }
+
+        .form-carousel-slides img {
+            position: absolute; 
+            top: 0;
+            left: 0;
+            width: 100%; 
+            height: 100%;
+            object-fit: contain; 
+            background-color: var(--light-yellow); 
+            
+            opacity: 0; 
+            transition: opacity 0.8s ease-in-out; 
+        }
+        
+        .form-carousel-slides img.active-slide {
+            opacity: 1; 
+        }
+
+        /* 輪播指示點 */
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+        .dot {
+            height: 8px;
+            width: 8px;
+            margin: 0 4px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+            cursor: pointer;
+        }
+        .dot.active {
+            background-color: var(--primary-yellow);
+            border: 2px solid white;
+        }
+
+        /* --- 表單樣式 --- */
+        .contact-form-wrapper {
+            padding: 30px;
+            padding-top: 60px; 
+        }
+        
+        .contact-form-wrapper form {
+            display: grid;
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: var(--text-brown);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box; 
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 15px;
+            background-color: #fcfcfc;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-yellow);
+            color: var(--text-brown);
+            border: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .submit-btn:hover {
+            background-color: #FFC94A;
+            transform: translateY(-2px);
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: var(--text-brown);
+            color: #FFECB3;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">可愛的布丁狗</div>
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="about.html">關於布丁狗</a>
+            <a href="story.html">布丁狗故事</a>
+            <a href="friends.html">布丁狗的朋友們</a>
+            <a href="gallery.html">布丁狗周邊</a>
+            <a href="contact.html">聯絡我們</a>
+        </nav>
+        <div class="auth-btns">
+            <a href="login.html" class="btn-login">登錄</a>
+            <a href="#" class="btn-register">註冊</a>
+        </div>
+    </header>
+
+    <div class="banner-image">
+        <img src="images/contact-banner.jpg" alt="聯絡我們頁面橫幅大圖">
+    </div>
+
+    <div class="container">
+        <div style="text-align: center;">
+            <h1 class="page-title">💌 聯絡我們 (Contact Us) </h1>
+        </div>
+        
+        <div class="contact-layout">
+            
+            <div class="contact-info">
+                <div class="info-block">
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <img src="images/icon-phone.jpg" alt="電話圖標">
+                        </div>
+                        <h3>電話聯絡</h3>
+                        <p>(07) 1234-5678</p>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <img src="images/icon-email.jpg" alt="Email圖標">
+                        </div>
+                        <h3>電子信箱</h3>
+                        <p>info@pompompurin.com</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <img src="images/icon-time.jpg" alt="服務時間圖標">
+                        </div>
+                        <h3>服務時間</h3>
+                        <p>週一至週五 9:00 - 18:00</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="contact-form-area">
+                
+                <div class="form-carousel-container">
+                    <div class="form-carousel-slides" id="contactSlides">
+                        <img src="images/contact-slide-1.jpg" alt="布丁狗與朋友吃餅乾圖" class="active-slide"> 
+                        <img src="images/contact-slide-2.jpg" alt="布丁狗聯絡圖2">
+                        <img src="images/contact-slide-3.jpg" alt="布丁狗聯絡圖3">
+                        <img src="images/contact-slide-4.jpg" alt="布丁狗聯絡圖4">
+                    </div>
+                    <div class="carousel-dots" id="contactDots">
+                        <span class="dot active" onclick="currentSlide(1)"></span>
+                        <span class="dot" onclick="currentSlide(2)"></span>
+                        <span class="dot" onclick="currentSlide(3)"></span>
+                        <span class="dot" onclick="currentSlide(4)"></span>
+                    </div>
+                </div>
+
+                <div class="form-title-wrapper">
+                    <h3>發送訊息給我們</h3>
+                </div>
+                
+                <div class="contact-form-wrapper">
+                    <form action="#" method="POST">
+                        
+                        <div class="form-group">
+                            <label for="name">您的姓名：</label>
+                            <input type="text" id="name" name="name" required placeholder="請輸入姓名">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">您的 Email：</label>
+                            <input type="email" id="email" name="email" required placeholder="請輸入有效的Email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">主旨：</label>
+                            <input type="text" id="subject" name="subject" required placeholder="例如：合作洽談、商品詢問">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">訊息內容：</label>
+                            <textarea id="message" name="message" required placeholder="請在此輸入您的詳細訊息..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">發送訊息</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>布丁狗可愛世界 | © Sanrio Fan Site Demo</p>
+    </footer>
+
+    <script>
+        let slideIndex = 1;
+        const slides = document.getElementById('contactSlides').getElementsByTagName('img');
+        const dots = document.getElementById('contactDots').getElementsByTagName('span');
+        const totalSlides = slides.length;
+        
+        let autoPlay = setInterval(function() { plusSlides(1); }, 4000); // 4秒自動換圖
+
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+          showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+          showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+          let i;
+          
+          if (n > totalSlides) { slideIndex = 1 }    
+          if (n < 1) { slideIndex = totalSlides }
+          
+          // 移除所有圖片的 active-slide 類別 (隱藏)
+          for (i = 0; i < totalSlides; i++) {
+            slides[i].classList.remove('active-slide');
+          }
+          
+          // 移除所有指示點的 active 類別
+          for (i = 0; i < dots.length; i++) {
+            dots[i].className = dots[i].className.replace(" active", "");
+          }
+          
+          // 顯示當前圖片
+          slides[slideIndex-1].classList.add('active-slide');
+          
+          // 激活當前指示點
+          dots[slideIndex-1].className += " active";
+          
+          // 重設自動播放計時器
+          clearInterval(autoPlay);
+          autoPlay = setInterval(function() { plusSlides(1); }, 4000);
+        }
+        
+        // 首次載入時確保只有第一張圖可見
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlides(1);
+        });
+    </script>
+
+</body>
+</html>

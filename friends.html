@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>布丁狗的朋友與家人</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 核心樣式 --- */
+        :root {
+            --primary-yellow: #FBC02D;   
+            --light-yellow: #FFE082;     
+            --bg-cream: #FFFBE9;         
+            --text-brown: #5D4037;       
+            --soft-shadow: rgba(0,0,0,0.08); 
+        }
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: var(--bg-cream);
+            color: var(--text-brown);
+            margin: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex-grow: 1;
+        }
+
+        /* --- 導覽列 --- */
+        header {
+            background-color: var(--light-yellow); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 6px var(--soft-shadow);
+        }
+        
+        header .logo { font-size: 24px; font-weight: 900; color: var(--text-brown); }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-brown);
+            margin: 0 12px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #FF9800; }
+        
+        .auth-btns a {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .btn-login { background-color: var(--primary-yellow); color: var(--text-brown); }
+
+        /* --- 輪播圖樣式 (Carousel) --- */
+        .carousel-container {
+            position: relative;
+            width: 700px; 
+            max-width: 700px; 
+            margin: 30px auto 60px; 
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 4px solid var(--light-yellow);
+        }
+
+        .carousel-slides {
+            display: flex;
+            transition: transform 0.5s ease-in-out; 
+            width: 800%; 
+        }
+
+        .carousel-slides img {
+            width: 12.5%; 
+            display: block;
+        }
+
+        /* 輪播按鈕 */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.7);
+            color: var(--text-brown);
+            border: none;
+            padding: 15px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 50%;
+            transition: 0.3s;
+            z-index: 5;
+        }
+        .prev:hover, .next:hover { background-color: var(--primary-yellow); }
+        .prev { left: 20px; }
+        .next { right: 20px; } 
+
+        /* --- 分區標題與卡片樣式 --- */
+        .category-title {
+            text-align: center;
+            font-size: 28px;
+            margin: 60px 0 30px;
+            color: var(--text-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+        }
+        
+        .category-title::before, .category-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-yellow);
+            margin: 0 15px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 30px;
+            align-items: stretch; /* 確保卡片會拉伸到同排最高卡片的高度 */
+        }
+
+        .character-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: flex-start; 
+            box-shadow: 0 4px 10px var(--soft-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--light-yellow);
+        }
+
+        .char-img {
+            width: 110px;
+            height: 110px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--light-yellow);
+            margin-right: 20px;
+            background-color: #FFFDE7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .char-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .char-info { flex: 1; }
+
+        .char-info h3 { margin: 0 0 8px 0; color: #FF8F00; font-size: 20px; }
+        
+        .char-info p { font-size: 14px; margin: 0; color: #666; line-height: 1.5; }
+
+        /* ***** 下拉式說明專屬樣式 (適用所有朋友) ***** */
+        .char-details { margin-top: 10px; }
+        
+        .char-details summary {
+            font-weight: bold;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            color: var(--text-brown);
+            font-size: 14px;
+            padding-bottom: 5px;
+        }
+        
+        .char-details summary::before {
+            content: '▶'; 
+            margin-right: 8px;
+            transition: transform 0.2s;
+            color: #FF9800; /* 使用橘色強調 */
+        }
+
+        .char-details[open] summary::before {
+            content: '▼'; 
+        }
+        
+        .char-details-content {
+            padding-top: 10px;
+            border-top: 1px dashed #FFCC80; 
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .char-details-content img {
+            width: 80px; 
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--light-yellow);
+        }
+        /* ***** 結束 樣式 ***** */
+        
+        /* 頁尾 */
+        footer {
+            background-color: var(--text-brown);
+            color: #FFECB3;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">可愛的布丁狗</div>
+        <nav>
+            <a href="index.html">首頁</a>
+            <a href="about.html">關於布丁狗</a>
+            <a href="story.html">布丁狗故事</a>
+            <a href="friends.html">布丁狗的朋友們</a>
+            <a href="gallery.html">布丁狗周邊</a>
+            <a href="contact.html">聯絡我們</a>
+        </nav>
+        <div class="auth-btns">
+            <a href="login.html" class="btn-login">登錄</a>
+            <a href="#" class="btn-register">註冊</a>
+        </div>
+    </header>
+
+    <div class="carousel-container">
+        <div class="carousel-slides" id="slides">
+            <img src="images/slide-1.jpg" alt="輪播圖 1">
+            <img src="images/slide-2.jpg" alt="輪播圖 2">
+            <img src="images/slide-3.jpg" alt="輪播圖 3">
+            <img src="images/slide-4.jpg" alt="輪播圖 4">
+            <img src="images/slide-5.jpg" alt="輪播圖 5">
+            <img src="images/slide-6.jpg" alt="輪播圖 6">
+            <img src="images/slide-7.jpg" alt="輪播圖 7">
+            <img src="images/slide-8.jpg" alt="輪播圖 8">
+        </div>
+        <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="container">
+        
+        <h2 class="category-title">溫暖的家人</h2>
+        <div class="grid-layout">
+            
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/family-dad.jpg" alt="爸爸">
+                </div>
+                <div class="char-info">
+                    <h3>布丁狗爸爸</h3>
+                    <p>是一個充滿智慧的偵探！雖然工作很忙，但回家時總會陪布丁狗玩。</p>
+                </div>
+            </div>
+
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/family-mom.jpg" alt="媽媽">
+                </div>
+                <div class="char-info">
+                    <h3>布丁狗媽媽</h3>
+                    <p>在蛋糕店工作，最擅長做布丁！布丁狗最愛的食物就是媽媽做的布丁。</p>
+                </div>
+            </div>
+
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/family-grandpa.jpg" alt="爺爺">
+                </div>
+                <div class="char-info">
+                    <h3>布丁狗爺爺</h3>
+                    <p>個性非常悠閒，喜歡戴著老花眼鏡看報紙。最喜歡和布丁狗一起在緣側曬太陽午睡。</p>
+                </div>
+            </div>
+
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/family-grandma.jpg" alt="奶奶">
+                </div>
+                <div class="char-info">
+                    <h3>布丁狗奶奶</h3>
+                    <p>非常慈祥，總是笑瞇瞇的。她會織溫暖的圍巾給全家人，也很會煮好喝的濃湯喔！</p>
+                </div>
+            </div>
+            
+        </div>
+
+        <h2 class="category-title">最好的朋友們</h2>
+        <div class="grid-layout">
+            
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/friend-muffin.jpg" alt="馬芬">
+                </div>
+                <div class="char-info">
+                    <h3>馬芬 (Muffin)</h3>
+                    <p>一隻可愛的倉鼠，是布丁狗最好的朋友。雖然個子小，但只要有他在，什麼東西都能藏得很好！</p>
+
+                    <details class="char-details">
+                        <summary>點擊看馬芬的秘密</summary>
+                        <div class="char-details-content">
+                            <img src="images/muffin-secret.jpg" alt="馬芬的秘密">
+                            <div>
+                                <p>馬芬其實是一位隱藏的收藏家！他總是在臉頰裡塞滿各種小東西，但不是食物，而是他偷偷撿到的閃亮小石頭或花瓣，他會將它們藏在布丁狗的帽子裡。</p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/friend-scone.jpg" alt="司康">
+                </div>
+                <div class="char-info">
+                    <h3>司康 (Scone)</h3>
+                    <p>一隻穩重的老鼠，非常喜歡讀書和看百科全書。是大家遇到困難時的智囊團。</p>
+
+                    <details class="char-details">
+                        <summary>點擊看司康的秘密</summary>
+                        <div class="char-details-content">
+                            <img src="images/scone-secret.jpg" alt="司康的秘密">
+                            <div>
+                                <p>雖然司康看起來很嚴肅，但他最大的秘密是非常怕黑！他睡覺時總是要開著一盞小夜燈，而且他偷偷地把布丁狗的偵探爸爸當作偶像。</p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/friend-bagel.jpg" alt="貝果">
+                </div>
+                <div class="char-info">
+                    <h3>貝果 (Bagel)</h3>
+                    <p>充滿活力的松鼠，動作非常敏捷。最喜歡在森林裡跳來跳去，帶來最新的消息。</p>
+
+                    <details class="char-details">
+                        <summary>點擊看貝果的秘密</summary>
+                        <div class="char-details-content">
+                            <img src="images/bagel-secret.jpg" alt="貝果的秘密">
+                            <div>
+                                <p>貝果其實是個美食評論家！他跳來跳去不是為了玩耍，而是去探查森林裡哪裡有新鮮又好吃的堅果和莓果，他總是偷偷地為它們打分數。</p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/friend-macaroon.jpg" alt="馬卡龍">
+                </div>
+                <div class="char-info">
+                    <h3>馬卡龍 (Macaroon)</h3>
+                    <p>喜歡打扮的黃金獵犬女孩，頭上總是戴著可愛的大蝴蝶結。</p>
+                    
+                    <details class="char-details">
+                        <summary>點擊看馬卡龍的秘密</summary>
+                        <div class="char-details-content">
+                            <img src="images/macaroon-secret.jpg" alt="馬卡龍和布丁狗合照">
+                            <div>
+                                <p><strong>💕 誹聞女友？</strong></p>
+                                <p>馬卡龍和布丁狗的關係比其他朋友更親密！她們經常一起玩耍，且她非常喜歡布丁狗的帽子。許多粉絲都認為她是布丁狗的「誹聞女友」喔！</p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <div class="character-card">
+                <div class="char-img">
+                    <img src="images/friend-flour.jpg" alt="麵粉">
+                </div>
+                <div class="char-info">
+                    <h3>麵粉 (Powder)</h3>
+                    <p>一隻白色的好朋友，個性有點害羞但是很溫柔。就像軟綿綿的麵粉一樣，給大家溫暖的感覺。</p>
+                    
+                    <details class="char-details">
+                        <summary>點擊看麵粉的秘密</summary>
+                        <div class="char-details-content">
+                            <img src="images/flour-secret.jpg" alt="麵粉的秘密">
+                            <div>
+                                <p>麵粉其實偷偷地學習冥想！他每天早上都會找一個安靜的角落，靜靜地坐著，讓心靈放空。這是他保持溫和個性的秘訣。</p>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            
+            <div class="character-card" style="visibility: hidden; background: none; box-shadow: none; border: none;">
+                </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>布丁狗可愛世界 | © Sanrio Fan Site Demo</p>
+    </footer>
+
+    <script>
+        let currentIndex = 0;
+        const slidesContainer = document.getElementById('slides');
+        const slides = slidesContainer.getElementsByTagName('img');
+        const totalSlides = slides.length; 
+
+        let autoPlay = setInterval(() => moveSlide(1), 3000);
+
+        function moveSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex >= totalSlides) { currentIndex = 0; }
+            if (currentIndex < 0) { currentIndex = totalSlides - 1; }
+            
+            slidesContainer.style.transform = `translateX(-${currentIndex * 12.5}%)`; 
+            
+            clearInterval(autoPlay);
+            autoPlay = setInterval(() => moveSlide(1), 3000);
+        }
+    </script>
+
+</body>
+</html>
